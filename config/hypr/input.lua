@@ -17,10 +17,7 @@ hl.config({
 	repeat_rate = 35,
         touchpad = {
             natural_scroll = false,
-<<<<<<< HEAD
-=======
 	    disable_while_typing = false,
->>>>>>> 1efe811 (fixed NordicSDDM and more)
         },
     },
 })

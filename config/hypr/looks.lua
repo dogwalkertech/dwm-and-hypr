@@ -33,13 +33,8 @@ hl.config({
 
         blur = {
             enabled   = true,
-<<<<<<< HEAD
-            size      = 20,
+            size      = 25,
             passes    = 1,
-=======
-            size      = 10,
-            passes    = 2,
->>>>>>> 1efe811 (fixed NordicSDDM and more)
             vibrancy  = 0.1696,
         },
     },
