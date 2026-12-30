@@ -170,5 +170,5 @@ if [ "$xorg" = "false" ]; then
 else
 	echo "ok"
 fi
-mkdir -p /etc/X11/xorg.conf.d/
-cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/
+sudo mkdir -p /etc/X11/xorg.conf.d/
+sudo cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/
