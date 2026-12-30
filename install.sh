@@ -95,7 +95,7 @@ sleep 1
 
 echo "
 Downloading Font (JetBrainsMono Nerd Font)..."
-wget ${url_nerd}/${jetbrains} >/dev/null
+wget ${jetbrains} >/dev/null
 sleep 1
 
 echo "
