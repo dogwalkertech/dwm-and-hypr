@@ -86,33 +86,33 @@ sleep 1
 
 echo "
 installing dwm"
-cd ${repo} && sudo make clean install
+cd "$repo" && sudo make clean install
 sleep 1
 
 echo "
 Downloading Font (JetBrainsMono Nerd Font)..."
-wget ${url_nerd}/${jetbrains} >/dev/null
+wget "$url_nerd"/"$jetbrains" >/dev/null
 sleep 1
 
 echo "
 Installing Font..."
-rm -rf ${font_path}/ttf/JetBrainsMono-Nerd
-mkdir -p ${font_path}/ttf/JetBrainsMono-Nerd
-mv JetBrainsMono.zip ${font_path}/ttf/JetBrainsMono-Nerd
-unzip ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
-rm -rf ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
+rm -rf "$font_path"/ttf/JetBrainsMono-Nerd
+mkdir -p "$font_path"/ttf/JetBrainsMono-Nerd
+mv JetBrainsMono.zip "$font_path"/ttf/JetBrainsMono-Nerd
+unzip "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
+rm -rf "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
 sleep 1
 
 echo "
 Coping Files (config, assets, sddm)..."
-mkdir -p ${share}/themes ${share}/icons
-cp -rf ${repo}/assets/NordicGTK ${share}/themes
-cp -rf ${repo}/assets/Bibata-Modern-Ice ${share}/icons
+mkdir -p "$share"/themes "$share"/icons
+cp -rf "$repo"/assets/NordicGTK "$share"/themes
+cp -rf "$repo"/assets/Bibata-Modern-Ice "$share"/icons
 mkdir -p $HOME/.config
-cp -rf ${repo}/config/* $HOME/.config
-mkdir -p ${sddm_theme}
-cp -rf ${repo}/sddm/theme/* ${sddm_theme}
-cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
+cp -rf "$repo"/config/* $HOME/.config
+mkdir -p "$sddm_theme"
+cp -rf "$repo"/sddm/theme/* "$sddm_theme"
+cp -rf "$repo"/sddm/sddm.conf /etc/sddm.conf
 
 echo "
 Adding bgrt plymouth theme..."
