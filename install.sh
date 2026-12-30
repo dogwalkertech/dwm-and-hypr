@@ -11,18 +11,29 @@ fi
 clear
 
 # variables
-sddm_theme_path="/usr/share/sddm/themes"
-repo="$HOME/.local/share/dwm-and-hypr"
+sddm_theme="/usr/share/sddm/themes"
+repo="~/.local/share/dwm-and-hypr"
 url_nerd="https://github.com/ryanoasis/nerd-fonts/releases/download"
 jetbrains="v3.5.1/JetBrainsMono.zip"
 font_path="/usr/local/share/fonts"
 share="/usr/share"
+
 echo "
 ##########################
 # dwm-and-hypr installer #
 # by bryan tech 	 #
 ##########################
 [CTRL + C to cancel]"
+sleep 1
+
+echo "
+variables testing:
+sddm_theme=${sddm_theme}
+repo=${repo}
+url_nerd=${url_nerd}
+jetbrains=${jetbrains}
+font_path=${font_path}
+share=${share}"
 sleep 1
 
 echo "
@@ -55,7 +66,7 @@ fi
 echo "
 Installing Deps..."
 sleep 1
-dnf install \
+dnf install -y \
 	@base-x plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
 	alacritty dunst thunar file-roller firefox picom rofi xsettingsd feh mate-polkit swaybg \
 	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget
@@ -93,12 +104,15 @@ rm -rf ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
 sleep 1
 
 echo "
-Coping Files (config, assets)..."
+Coping Files (config, assets, sddm)..."
 mkdir -p ${share}/themes ${share}/icons
 cp -rf ${repo}/assets/NordicGTK ${share}/themes
 cp -rf ${repo}/assets/Bibata-Modern-Ice ${share}/icons
 mkdir -p $HOME/.config
 cp -rf ${repo}/config/* $HOME/.config
+mkdir -p ${sddm_theme}
+cp -rf ${repo}/sddm/theme/* ${sddm_theme}
+cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
 
 echo "
 Adding bgrt plymouth theme..."
@@ -132,7 +146,7 @@ else
 	continue
 fi
 
-dnf install firefox
+dnf install -y firefox
 
 
 echo "
