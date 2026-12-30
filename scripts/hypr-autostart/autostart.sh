@@ -1,7 +1,7 @@
 #!/bin/sh
 gnome="org.gnome.desktop.interface"i
 
-swaybg -i ~/.local/share/dwm-and-hypr/assets/default-bg -m fill &
+sh ~/.local/share/dwm-and-hypr/scripts/wallpaper-randomize.sh
 /usr/libexec/polkit-mate-authentication-agent-1 &
 
 xsettingsd -c ~/.config/X11/xsettingsd.conf &

@@ -1,6 +1,6 @@
 #!/bin/sh
 picom &
-feh --bg-fill ~/.local/share/dwm-and-hypr/assets/default-bg
+feh --bg-fill --randomize ~/.local/share/dwm-and-hypr/assets/wallpapers/*
 /usr/libexec/polkit-mate-authentication-agent-1 &
 
 xsettingsd -c ~/.config/X11/xsettingsd.conf &

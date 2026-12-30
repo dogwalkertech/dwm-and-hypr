@@ -84,9 +84,9 @@ static const Layout layouts[] = {
 static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "rofi", "-show", "drun", NULL };
 static const char *termcmd[]  = { "alacritty", NULL };
-static const char *up_vol[]   = { "amixer", "sset", "Master", "5%+",   NULL };
-static const char *down_vol[] = { "amixer", "sset", "Master", "5%-",   NULL };
-static const char *mute_vol[] = { "amixer", "sset", "Master", "toggle", NULL };
+static const char *up_vol[]   = { "wpctl", "set-volume", "@DEFAULT_SINK@", "-l", "1.20", "10%+",   NULL };
+static const char *down_vol[] = { "wpctl", "set-volume", "@DEFAULT_SINK@", "10%-",   NULL };
+static const char *mute_vol[] = { "wpctl", "set-mute",   "@DEFAULT_SINK@", "toggle", NULL };
 static const char *brighter[] = { "brightnessctl", "set", "5%+",       NULL };
 static const char *dimmer[]   = { "brightnessctl", "set", "5%-",       NULL };
 
