@@ -54,23 +54,30 @@ fi
 
 echo "
 Installing Deps..."
+sleep 1
 dnf install \
 	@base-x plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
 	alacritty dunst thunar file-roller firefox picom rofi xsettingsd feh mate-polkit swaybg \
-	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats
+	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget
+
 echo "
 Need to enable hyprland copr repo
 please accept what it ask"
 dnf copr enable lionheartp/Hyprland 
+sleep 1
 
 echo "
 Installing Hyprland..."
 dnf install \
 	--exclude='kitty','wofi' \
 	hyprland
+sleep 1
+
 echo "
 installing dwm"
 cd ${repo} && sudo make clean install
+sleep 1
+
 echo "
 Downloading Font (JetBrainsMono Nerd Font)..."
 wget ${url_nerd}/${jetbrains} >/dev/null
@@ -78,32 +85,23 @@ sleep 1
 
 echo "
 Installing Font..."
-sleep 0.2
 rm -rf ${font_path}/ttf/JetBrainsMono-Nerd
 mkdir -p ${font_path}/ttf/JetBrainsMono-Nerd
-sleep 0.2
 mv JetBrainsMono.zip ${font_path}/ttf/JetBrainsMono-Nerd
-sleep 0.2
 unzip ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
-sleep 0.2
 rm -rf ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
+sleep 1
 
 echo "
 Coping Files (config, assets)..."
-sleep 0.2
 mkdir -p ${share}/themes ${share}/icons
-sleep 0.2
 cp -rf ${repo}/assets/NordicGTK ${share}/themes
-sleep 0.2
 cp -rf ${repo}/assets/Bibata-Modern-Ice ${share}/icons
-sleep 0.2
 mkdir -p $HOME/.config
-sleep 0.2
 cp -rf ${repo}/config/* $HOME/.config
 
 echo "
 Adding bgrt plymouth theme..."
-sleep 1
 echo "[Daemon]
 Theme=bgrt" > /etc/plymouth/plymouthd.conf
 sleep 1
@@ -114,7 +112,7 @@ dracut -vf --regenerate-all
 
 echo "
 Installation Done!"
-sleep 0.5
+sleep 1
 
 echo "
 Install Firefox?"
