@@ -12,7 +12,7 @@ clear
 
 # variables
 sddm_theme="/usr/share/sddm/themes"
-repo="~/.local/share/dwm-and-hypr"
+repo="$HOME/.local/share/dwm-and-hypr"
 url_nerd="https://github.com/ryanoasis/nerd-fonts/releases/download"
 jetbrains="v3.5.1/JetBrainsMono.zip"
 font_path="/usr/local/share/fonts"
@@ -69,7 +69,7 @@ sleep 1
 dnf install -y \
 	@base-x plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
 	alacritty dunst thunar file-roller firefox picom rofi xsettingsd feh mate-polkit swaybg \
-	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget
+	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11
 
 echo "
 Need to enable hyprland copr repo
@@ -79,9 +79,9 @@ sleep 1
 
 echo "
 Installing Hyprland..."
-dnf install \
+dnf install -y \
 	--exclude='kitty','wofi' \
-	hyprland
+	hyprland hyprland-guiutils
 sleep 1
 
 echo "
@@ -99,8 +99,8 @@ Installing Font..."
 rm -rf "$font_path"/ttf/JetBrainsMono-Nerd
 mkdir -p "$font_path"/ttf/JetBrainsMono-Nerd
 mv JetBrainsMono.zip "$font_path"/ttf/JetBrainsMono-Nerd
-unzip "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
-rm -rf "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip
+unzip "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip -d "$font_path"/ttf/JetBrainsMono-Nerd/  
+rm -rf "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip 
 sleep 1
 
 echo "
