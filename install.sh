@@ -64,7 +64,7 @@ if [ "$Install" = "false" ]; then
 	sleep 0.6
 	exit
 else
-	continue
+	echo "ok"
 fi
 
 echo "
@@ -115,7 +115,7 @@ sudo cp -rf ${repo}/assets/Bibata-Modern-Ice ${share}/icons
 sudo mkdir -p /home/${user}/.config
 sudo cp -rf ${repo}/config/* /home/${user}/.config
 sudo mkdir -p ${sddm_theme}
-sudo cp -rf ${repo}/sddm/theme/* ${sddm_theme}
+sudo cp -rf ${repo}/sddm/themes* ${sddm_theme}
 sudo cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
 
 echo "
@@ -147,7 +147,7 @@ if [ "$firefox" = "false" ]; then
 	sleep 0.6
 	exit
 else
-	continue
+	echo "ok"
 fi
 
 sudo dnf install -y firefox
@@ -168,7 +168,7 @@ if [ "$xorg" = "false" ]; then
 	sleep 0.6
 	exit
 else
-	continue
+	echo "ok"
 fi
 mkdir -p /etc/X11/xorg.conf.d/
 cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/
