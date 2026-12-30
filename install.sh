@@ -126,7 +126,7 @@ case $firefox in
      *) exit ;;
 esac
 
-if [ "$Install" = "false" ]; then
+if [ "$firefox" = "false" ]; then
 	echo "exiting..."
 	sleep 0.6
 	exit
@@ -135,3 +135,24 @@ else
 fi
 
 dnf install firefox
+
+
+echo "
+Install My configuration of X11?"
+read -p "(y/n): " xorg
+
+case $xorg in
+[yY]* ) xorg="hehe its true"  ;;
+[nN]* ) xorg="false" ;;
+     *) exit ;;
+esac
+
+if [ "$xorg" = "false" ]; then
+	echo "exiting..."
+	sleep 0.6
+	exit
+else
+	continue
+fi
+mkdir -p /etc/X11/xorg.conf.d/
+cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/
