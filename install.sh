@@ -1,10 +1,12 @@
-#!/bin/sh
+#!/usr/bin/env bash
 set -e
 
-if [ "$EUID" -ne 0 ]
-  then echo "Please run this script as root
-	  EX: sudo ./install.sh"
-  exit
+if [ "$EUID" -ne 0 ] 
+then
+	continue
+else
+	echo "do not run as root/sudo"
+	exit
 fi
 
 
@@ -12,9 +14,10 @@ clear
 
 # variables
 sddm_theme="/usr/share/sddm/themes"
-repo="$HOME/.local/share/dwm-and-hypr"
-url_nerd="https://github.com/ryanoasis/nerd-fonts/releases/download"
-jetbrains="v3.5.1/JetBrainsMono.zip"
+user="$(whoami)"
+repo="/home/${user}/.local/share/dwm-and-hypr"
+jbv="v3.5.1"
+jetbrains="https://github.com/ryanoasis/nerd-fonts/releases/download/${jbv}/JetBrainsMono.zip"
 font_path="/usr/local/share/fonts"
 share="/usr/share"
 
@@ -29,8 +32,9 @@ sleep 1
 echo "
 variables testing:
 sddm_theme=${sddm_theme}
+user=${user}
 repo=${repo}
-url_nerd=${url_nerd}
+jbv=${jbv}
 jetbrains=${jetbrains}
 font_path=${font_path}
 share=${share}"
@@ -66,7 +70,7 @@ fi
 echo "
 Installing Deps..."
 sleep 1
-dnf install -y \
+sudo dnf install -y \
 	@base-x plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
 	alacritty dunst thunar file-roller firefox picom rofi xsettingsd feh mate-polkit swaybg \
 	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11
@@ -74,55 +78,55 @@ dnf install -y \
 echo "
 Need to enable hyprland copr repo
 please accept what it ask"
-dnf copr enable lionheartp/Hyprland 
+sudo dnf copr enable lionheartp/Hyprland 
 sleep 1
 
 echo "
 Installing Hyprland..."
-dnf install -y \
+sudo dnf install -y \
 	--exclude='kitty','wofi' \
 	hyprland hyprland-guiutils
 sleep 1
 
 echo "
 installing dwm"
-cd "$repo" && sudo make clean install
+cd ${repo}; sudo make clean install
 sleep 1
 
 echo "
 Downloading Font (JetBrainsMono Nerd Font)..."
-wget "$url_nerd"/"$jetbrains" >/dev/null
+wget ${url_nerd}/${jetbrains} >/dev/null
 sleep 1
 
 echo "
 Installing Font..."
-rm -rf "$font_path"/ttf/JetBrainsMono-Nerd
-mkdir -p "$font_path"/ttf/JetBrainsMono-Nerd
-mv JetBrainsMono.zip "$font_path"/ttf/JetBrainsMono-Nerd
-unzip "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip -d "$font_path"/ttf/JetBrainsMono-Nerd/  
-rm -rf "$font_path"/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip 
+sudo rm -rf ${font_path}/ttf/JetBrainsMono-Nerd
+sudo mkdir -p ${font_path}/ttf/JetBrainsMono-Nerd
+sudo mv ${repo}/JetBrainsMono.zip ${font_path}/ttf/JetBrainsMono-Nerd
+sudo unzip ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip -d ${font_path}/ttf/JetBrainsMono-Nerd/  
+sudo rm -rf ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip 
 sleep 1
 
 echo "
-Coping Files (config, assets, sddm)..."
-mkdir -p "$share"/themes "$share"/icons
-cp -rf "$repo"/assets/NordicGTK "$share"/themes
-cp -rf "$repo"/assets/Bibata-Modern-Ice "$share"/icons
-mkdir -p $HOME/.config
-cp -rf "$repo"/config/* $HOME/.config
-mkdir -p "$sddm_theme"
-cp -rf "$repo"/sddm/theme/* "$sddm_theme"
-cp -rf "$repo"/sddm/sddm.conf /etc/sddm.conf
+Coping Files (config, sddm)..."
+sudo mkdir -p ${share}/themes ${share}/icons
+sudo cp -rf ${repo}/assets/NordicGTK ${share}/themes
+sudo cp -rf ${repo}/assets/Bibata-Modern-Ice ${share}/icons
+sudo mkdir -p /home/${user}/.config
+sudo cp -rf ${repo}/config/* /home/${user}/.config
+sudo mkdir -p ${sddm_theme}
+sudo cp -rf ${repo}/sddm/theme/* ${sddm_theme}
+sudo cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
 
 echo "
 Adding bgrt plymouth theme..."
-echo "[Daemon]
+sudo echo "[Daemon]
 Theme=bgrt" > /etc/plymouth/plymouthd.conf
 sleep 1
 
 echo "
 Dracut Regenerating..."
-dracut -vf --regenerate-all
+sudo dracut -vf --regenerate-all
 
 echo "
 Installation Done!"
@@ -146,7 +150,7 @@ else
 	continue
 fi
 
-dnf install -y firefox
+sudo dnf install -y firefox
 
 
 echo "
