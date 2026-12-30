@@ -120,8 +120,8 @@ sudo cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
 
 echo "
 Adding bgrt plymouth theme..."
-sudo echo "[Daemon]
-Theme=bgrt" > /etc/plymouth/plymouthd.conf
+sudo echo "[Daemon] \
+Theme=bgrt" >> /etc/plymouth/plymouthd.conf
 sleep 1
 
 echo "
