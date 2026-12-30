@@ -55,7 +55,7 @@ fi
 echo "
 Installing Deps..."
 dnf install \
-	@base-x plymouth plymouth-theme-spinner nmtui git \
+	@base-x plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
 	alacritty dunst thunar file-roller firefox picom rofi xsettingsd feh mate-polkit swaybg \
 	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats \
 echo "
@@ -68,12 +68,13 @@ Installing Hyprland..."
 dnf install \
 	--exclude='kitty','wofi' \
 	hyprland
-
+echo "
+installing dwm"
+cd ${repo} && sudo make clean install
 echo "
 Downloading Font (JetBrainsMono Nerd Font)..."
-sleep 0.2
 wget ${url_nerd}/${jetbrains} >/dev/null
-sleep 0.2
+sleep 1
 
 echo "
 Installing Font..."
