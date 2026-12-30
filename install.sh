@@ -119,6 +119,11 @@ sudo cp -rf ${repo}/sddm/themes* ${sddm_theme}
 sudo cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
 
 echo "
+Systemd stuff"
+sudo systemctl enable sddm
+sudo systemctl set-default graphical.target
+
+echo "
 Adding bgrt plymouth theme..."
 echo "[Daemon] \
 Theme=bgrt" | sudo tee -a /etc/plymouth/plymouthd.conf
