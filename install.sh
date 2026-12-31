@@ -150,7 +150,7 @@ Installation Done!"
 sleep 1
 
 echo "
-Im gonna ask you to some optional packages or repo to install"
+Im gonna ask you to some optional packages or repo to install [BLANK = exit installer]"
 sleep 1
 
 echo "
@@ -188,6 +188,17 @@ case $virt in
 esac
 
 echo "
+Install Flatseal from Flathub?"
+read -p "(y/n): " seal
+
+case $prism in
+[yY]* ) flatpak install flathub com.github.tchx84.Flatseal ;;
+[nN]* ) continue ;;
+     *) exit ;;
+esac
+
+
+echo "
 Install Prism Launcher from Flathub?"
 read -p "(y/n): " prism
 
@@ -206,8 +217,7 @@ case $fusion in
 [yY]* )  
 	echo "
 	Installing free and nonfree repos from rpm fusion..."
-	sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \ 
-	https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+	sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 	sleep 1
 
 	echo "
