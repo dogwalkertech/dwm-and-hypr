@@ -280,6 +280,11 @@ case $zsh in
 		sleep 1
 
 		echo "
+		install zsh-autocomplete"
+		cd /home/${user}/.oh-my-zsh/themes
+		git clone https://github.com/marlonrichert/zsh-autocomplete.git
+
+		echo "
 		Coping my configuration of .zshrc" 
 		cp -rf ${repo}/zsh/zshrc /home/${user}/.zshrc 
 
