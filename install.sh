@@ -275,7 +275,7 @@ case $zsh in
 		sleep 1
 
 		echo "
-		install oh my zsh:
+		install oh my zsh..."
 		sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 		sleep 1
 
