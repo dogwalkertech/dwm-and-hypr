@@ -79,13 +79,12 @@ sudo dnf install -y \
 	qt6-qtsvg zsh qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11 flatpak xorg-x11-xinit xorg-x11-server-common 
 
 echo "
-Adding flathub repo to flatpak"
+Adding flathub repo to flatpak..."
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 sleep 1
 
 echo "
-Need to enable hyprland copr repo
-please accept what it ask"
+Installing hyprland copr repo..."
 sudo dnf copr enable lionheartp/Hyprland -y 
 sleep 1
 
@@ -97,7 +96,7 @@ sudo dnf install -y \
 sleep 1
 
 echo "
-installing dwm"
+installing dwm..."
 cd ${repo}; sudo make clean install > /dev/null
 sleep 1
 
@@ -130,12 +129,12 @@ sudo cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
 sleep 1
 
 echo "
-Changing Permissions"
+Changing Permissions..."
 sudo chown -R ${user}:${user} /home/${user}/.config/*
 sleep 1
 
 echo "
-Systemd stuff"
+Systemd stuff..."
 sudo systemctl enable sddm
 sudo systemctl set-default graphical.target
 sleep 1
@@ -263,7 +262,8 @@ Switch to zsh? user: ${user}"
 read -p "(y/n): " zsh
 
 case $zsh in
-[yY]* ) sudo chsh -s /bin/zsh ${user}
+[yY]* ) 
+	sudo chsh -s /bin/zsh ${user}
 	echo "
 	Switch to my configuration?"
 	read -p "(y/n): " conf
