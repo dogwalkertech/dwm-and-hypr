@@ -159,7 +159,7 @@ read -p "(y/n): " firefox
 
 case $firefox in
 [yY]* ) sudo dnf install -y firefox ;;
-[nN]* ) continue ;;
+[nN]* ) echo "ok" ;;
      *) exit ;;
 esac
 
@@ -173,7 +173,7 @@ case $xorg in
 	sudo mkdir -p /etc/X11/xorg.conf.d/
 	sudo cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/  ;;\
 
-[nN]* ) continue ;;
+[nN]* ) echo "ok" ;;
      *) exit ;;
 esac
 
@@ -183,7 +183,7 @@ read -p "(y/n): " virt
 
 case $virt in
 [yY]* ) sudo dnf install @virtualization  ;;
-[nN]* ) continue ;;
+[nN]* ) echo "ok" ;;
      *) exit ;;
 esac
 
@@ -191,9 +191,9 @@ echo "
 Install Flatseal from Flathub?"
 read -p "(y/n): " seal
 
-case $prism in
+case $seal in
 [yY]* ) flatpak install flathub com.github.tchx84.Flatseal ;;
-[nN]* ) continue ;;
+[nN]* ) echo "ok" ;;
      *) exit ;;
 esac
 
@@ -204,7 +204,7 @@ read -p "(y/n): " prism
 
 case $prism in
 [yY]* ) flatpak install flathub org.prismlauncher.PrismLauncher  ;;
-[nN]* ) continue ;;
+[nN]* ) echo "ok" ;;
      *) exit ;;
 esac
 
@@ -217,12 +217,12 @@ case $fusion in
 [yY]* )  
 	echo "
 	Installing free and nonfree repos from rpm fusion..."
-	sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+	sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 	sleep 1
 
 	echo "
 	Installing Core group package"
-	sudo dnf update @core 
+	sudo dnf update -y @core 
 	
 	echo "
 	Switch to full ffmpeg? (intel only)"
@@ -232,15 +232,15 @@ case $fusion in
 	[yY]* ) 
 		echo "
 		Switching to full ffmpeg..."
-		sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+		sudo dnf swap -y ffmpeg-free ffmpeg --allowerasing
 		sleep 1
 
 		echo "
 		Installing Additional Codec..."
-		sudo dnf install @multimedia --setopt="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin 
-		sudo dnf install intel-media-driver  ;;
+		sudo dnf install -y @multimedia --setopt="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin 
+		sudo dnf install -y intel-media-driver  ;;
 
-	[nN]* ) continue ;;
+	[nN]* ) echo "ok" ;;
 	     *) exit ;;
 	esac
 
@@ -256,14 +256,14 @@ case $fusion in
 		sudo dnf install -y steam
 		sleep 1 ;;
 
-	[nN]* ) continue ;;
+	[nN]* ) echo "ok" ;;
 	     *) exit ;;
 	esac	
 	
 
 	;;
 
-[nN]* ) continue ;;
+[nN]* ) echo "ok" ;;
      *) exit ;;
 esac
 
