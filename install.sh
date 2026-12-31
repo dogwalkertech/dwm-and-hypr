@@ -268,3 +268,16 @@ case $fusion in
 esac
 
 echo "DONE!!!"
+
+
+echo "
+would you like to reboot/restart"
+read -p "(y/n): " final-boss
+
+case $final-boss in
+[yY]* ) sudo reboot now  ;;
+[nN]* ) echo "ok have a good day ${user}" ;;
+     *) exit ;;
+esac
+
+
