@@ -280,8 +280,10 @@ case $zsh in
 		sleep 1
 
 		echo "
-		Coping my configuration of .zshrc" ;;
-		cp -rf ${repo}/zsh/zshrc /home/${user}/.zshrc
+		Coping my configuration of .zshrc" 
+		cp -rf ${repo}/zsh/zshrc /home/${user}/.zshrc 
+
+		;;
 	[nN]* ) echo "ok" ;;
 	*) exit ;;
 esac ;;
