@@ -272,9 +272,9 @@ echo "DONE!!!"
 
 echo "
 would you like to reboot/restart"
-read -p "(y/n): " final-boss
+read -p "(y/n): " final
 
-case $final-boss in
+case $final in
 [yY]* ) sudo reboot now  ;;
 [nN]* ) echo "ok have a good day ${user}" ;;
      *) exit ;;
