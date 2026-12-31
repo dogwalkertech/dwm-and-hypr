@@ -121,7 +121,7 @@ sleep 1
 
 echo "
 Changing Permissions"
-chown ${user}:${user} /home/${user}/.config/*
+sudo chown -R ${user}:${user} /home/${user}/.config/*
 sleep 1
 
 echo "
