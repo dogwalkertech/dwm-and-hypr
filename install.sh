@@ -115,13 +115,20 @@ sudo cp -rf ${repo}/assets/Bibata-Modern-Ice ${share}/icons
 sudo mkdir -p /home/${user}/.config
 sudo cp -rf ${repo}/config/* /home/${user}/.config
 sudo mkdir -p ${sddm_theme}
-sudo cp -rf ${repo}/sddm/themes* ${sddm_theme}
+sudo cp -rf ${repo}/sddm/themes/* ${sddm_theme}
 sudo cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
+sleep 1
+
+echo "
+Changing Permissions"
+chown ${user}:${user} /home/${user}/.config/*
+sleep 1
 
 echo "
 Systemd stuff"
 sudo systemctl enable sddm
 sudo systemctl set-default graphical.target
+sleep 1
 
 echo "
 Adding bgrt plymouth theme..."
@@ -181,7 +188,7 @@ echo "
 Install Virt-Manager"
 read -p "(y/n): " virt
 
-case $xorg in
+case $virt in
 [yY]* ) virt="hehe its true"  ;;
 [nN]* ) virt="false" ;;
      *) exit ;;
