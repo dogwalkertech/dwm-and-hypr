@@ -76,7 +76,7 @@ sleep 1
 sudo dnf install -y \
 	@base-x xorg-x11-server-devel plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
 	alacritty dunst thunar file-roller picom rofi xsettingsd feh mate-polkit swaybg neovim fastfetch cmatrix xorg-x11-xtrans-devel xorg-x11-xauth \
-	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11 flatpak xorg-x11-xinit xorg-x11-server-common 
+	qt6-qtsvg zsh qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11 flatpak xorg-x11-xinit xorg-x11-server-common 
 
 echo "
 Adding flathub repo to flatpak"
