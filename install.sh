@@ -80,13 +80,13 @@ sudo dnf install -y \
 
 echo "
 Adding flathub repo to flatpak"
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 sleep 1
 
 echo "
 Need to enable hyprland copr repo
 please accept what it ask"
-sudo dnf copr enable lionheartp/Hyprland 
+sudo dnf copr enable lionheartp/Hyprland -y 
 sleep 1
 
 echo "
