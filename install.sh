@@ -71,9 +71,14 @@ echo "
 Installing Deps..."
 sleep 1
 sudo dnf install -y \
-	@base-x plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
-	alacritty dunst thunar file-roller picom rofi xsettingsd feh mate-polkit swaybg neovim \
-	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11
+	@base-x xorg-x11-server-devel plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
+	alacritty dunst thunar file-roller picom rofi xsettingsd feh mate-polkit swaybg neovim fastfetch cmatrix xorg-x11-xtrans-devel xorg-x11-xauth \
+	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11 flatpak xorg-x11-xinit xorg-x11-server-common 
+
+echo "
+Adding flathub repo to flatpak"
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sleep 1
 
 echo "
 Need to enable hyprland copr repo
@@ -145,23 +150,18 @@ Installation Done!"
 sleep 1
 
 echo "
+Im gonna ask you to some optional packages or repo to install"
+sleep 1
+
+echo "
 Install Firefox?"
 read -p "(y/n): " firefox
 
 case $firefox in
-[yY]* ) firefox="hehe its true"  ;;
-[nN]* ) firefox="false" ;;
+[yY]* ) sudo dnf install -y firefox ;;
+[nN]* ) continue ;;
      *) exit ;;
 esac
-
-if [ "$firefox" = "false" ]; then
-	echo "exiting..."
-	sleep 0.6
-	exit
-else
-	sudo dnf install -y firefox
-fi
-
 
 
 echo "
@@ -169,35 +169,92 @@ Install My configuration of X11?"
 read -p "(y/n): " xorg
 
 case $xorg in
-[yY]* ) xorg="hehe its true"  ;;
-[nN]* ) xorg="false" ;;
+[yY]* ) 
+	sudo mkdir -p /etc/X11/xorg.conf.d/
+	sudo cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/  ;;\
+
+[nN]* ) continue ;;
      *) exit ;;
 esac
-
-if [ "$xorg" = "false" ]; then
-	echo "exiting..."
-	sleep 0.6
-	exit
-else	
-	sudo mkdir -p /etc/X11/xorg.conf.d/
-	sudo cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/
-fi
-
 
 echo "
 Install Virt-Manager"
 read -p "(y/n): " virt
 
 case $virt in
-[yY]* ) virt="hehe its true"  ;;
-[nN]* ) virt="false" ;;
+[yY]* ) sudo dnf install @virtualization  ;;
+[nN]* ) continue ;;
      *) exit ;;
 esac
 
-if [ "$virt" = "false" ]; then
-	echo "exiting..."
-	sleep 0.6
-	exit
-else	
-	sudo dnf install @virtualization
-fi
+echo "
+Install Prism Launcher from Flathub?"
+read -p "(y/n): " prism
+
+case $prism in
+[yY]* ) flatpak install flathub org.prismlauncher.PrismLauncher  ;;
+[nN]* ) continue ;;
+     *) exit ;;
+esac
+
+
+echo "
+Install RPM Fusion?"
+read -p "(y/n): " fusion
+
+case $fusion in
+[yY]* )  
+	echo "
+	Installing free and nonfree repos from rpm fusion..."
+	sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \ 
+	https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+	sleep 1
+
+	echo "
+	Installing Core group package"
+	sudo dnf update @core 
+	
+	echo "
+	Switch to full ffmpeg? (intel only)"
+	read -p "(y/n): " ffmpeg
+
+	case $ffmpeg in
+	[yY]* ) 
+		echo "
+		Switching to full ffmpeg..."
+		sudo dnf swap ffmpeg-free ffmpeg --allowerasing
+		sleep 1
+
+		echo "
+		Installing Additional Codec..."
+		sudo dnf install @multimedia --setopt="install_weak_deps=False" --exclude=PackageKit-gstreamer-plugin 
+		sudo dnf install intel-media-driver  ;;
+
+	[nN]* ) continue ;;
+	     *) exit ;;
+	esac
+
+
+	echo "
+	Install Steam?"
+	read -p "(y/n): " steam
+
+	case $steam in
+	[yY]* ) 
+		echo "
+		Installing Steam..."
+		sudo dnf install -y steam
+		sleep 1 ;;
+
+	[nN]* ) continue ;;
+	     *) exit ;;
+	esac	
+	
+
+	;;
+
+[nN]* ) continue ;;
+     *) exit ;;
+esac
+
+echo "DONE!!!"
