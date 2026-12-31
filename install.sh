@@ -5,10 +5,13 @@ if [ "$EUID" -ne 0 ]
 then
 	continue
 else
+	clear
 	echo "do not run as root/sudo"
+	sleep 2
+	echo "exiting..."
+	sleep 3
 	exit
 fi
-
 
 clear
 
@@ -89,18 +92,18 @@ sleep 1
 echo "
 Installing Hyprland..."
 sudo dnf install -y \
-	--exclude='kitty','wofi' \
+	--exclude='kitty','wofi','uwsm','hyprland-uwsm' \
 	hyprland hyprland-guiutils
 sleep 1
 
 echo "
 installing dwm"
-cd ${repo}; sudo make clean install
+cd ${repo}; sudo make clean install > /dev/null
 sleep 1
 
 echo "
 Downloading Font (JetBrainsMono Nerd Font)..."
-wget ${jetbrains} >/dev/null
+wget ${jetbrains} > /dev/null
 sleep 1
 
 echo "
@@ -110,6 +113,8 @@ sudo mkdir -p ${font_path}/ttf/JetBrainsMono-Nerd
 sudo mv ${repo}/JetBrainsMono.zip ${font_path}/ttf/JetBrainsMono-Nerd
 sudo unzip ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip -d ${font_path}/ttf/JetBrainsMono-Nerd/  
 sudo rm -rf ${font_path}/ttf/JetBrainsMono-Nerd/JetBrainsMono.zip 
+sudo mkdir -p /etc/X11/xorg.conf.d/
+sudo cp -rf ${repo}/xorg.conf.d/* /etc/X11/xorg.conf.d/
 sleep 1
 
 echo "
@@ -159,20 +164,6 @@ read -p "(y/n): " firefox
 
 case $firefox in
 [yY]* ) sudo dnf install -y firefox ;;
-[nN]* ) echo "ok" ;;
-     *) exit ;;
-esac
-
-
-echo "
-Install My configuration of X11?"
-read -p "(y/n): " xorg
-
-case $xorg in
-[yY]* ) 
-	sudo mkdir -p /etc/X11/xorg.conf.d/
-	sudo cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/  ;;\
-
 [nN]* ) echo "ok" ;;
      *) exit ;;
 esac
@@ -266,6 +257,40 @@ case $fusion in
 [nN]* ) echo "ok" ;;
      *) exit ;;
 esac
+
+echo "
+Switch to zsh? user: ${user}"
+read -p "(y/n): " zsh
+
+case $zsh in
+[yY]* ) sudo chsh -s /bin/zsh ${user}
+	echo "
+	Switch to my configuration?"
+	read -p "(y/n): " conf
+	case $conf in
+	[yY]* ) echo "
+		installing starship..."
+		sudo dnf copr enable atim/starship -y 
+		sudo dnf install starship 
+		sleep 1
+
+		echo "
+		install oh my zsh:
+		sh -c "$(wget -O- https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+		sleep 1
+
+		echo "
+		Coping my configuration of .zshrc" ;;
+		cp -rf ${repo}/zsh/zshrc /home/${user}/.zshrc
+	[nN]* ) echo "ok" ;;
+	*) exit ;;
+esac ;;
+
+[nN]* ) echo "ok" ;;
+     *) exit ;;
+esac
+
+
 
 echo "DONE!!!"
 

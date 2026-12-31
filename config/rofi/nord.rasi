@@ -19,7 +19,7 @@
 	nord14: #a3be8c;
 	nord15: #b48ead;
 
-	bg: @nord0;
+	bg: @nord1;
 	bg-alt: @nord3;
 	fg: @nord6;
 	select: @nord9;
