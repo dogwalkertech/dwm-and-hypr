@@ -72,7 +72,7 @@ Installing Deps..."
 sleep 1
 sudo dnf install -y \
 	@base-x plymouth plymouth-theme-spinner nmtui git make gcc libX11-devel libXft-devel libXinerama-devel \
-	alacritty dunst thunar file-roller firefox picom rofi xsettingsd feh mate-polkit swaybg \
+	alacritty dunst thunar file-roller firefox picom rofi xsettingsd feh mate-polkit swaybg neovim \
 	qt6-qtsvg qt6-qtvirtualkeyboard qt6-qtmultimedia qt6-qtimageformats wget curl sddm-x11
 
 echo "
@@ -125,7 +125,7 @@ sudo systemctl set-default graphical.target
 
 echo "
 Adding bgrt plymouth theme..."
-echo "[Daemon] \
+echo "[Daemon]
 Theme=bgrt" | sudo tee -a /etc/plymouth/plymouthd.conf
 sleep 1
 
@@ -152,10 +152,9 @@ if [ "$firefox" = "false" ]; then
 	sleep 0.6
 	exit
 else
-	echo "ok"
+	sudo dnf install -y firefox
 fi
 
-sudo dnf install -y firefox
 
 
 echo "
@@ -172,8 +171,26 @@ if [ "$xorg" = "false" ]; then
 	echo "exiting..."
 	sleep 0.6
 	exit
-else
-	echo "ok"
+else	
+	sudo mkdir -p /etc/X11/xorg.conf.d/
+	sudo cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/
 fi
-sudo mkdir -p /etc/X11/xorg.conf.d/
-sudo cp -rf ${repo}/config/X11/xorg.conf.d/* /etc/X11/xorg.conf.d/
+
+
+echo "
+Install Virt-Manager"
+read -p "(y/n): " virt
+
+case $xorg in
+[yY]* ) virt="hehe its true"  ;;
+[nN]* ) virt="false" ;;
+     *) exit ;;
+esac
+
+if [ "$virt" = "false" ]; then
+	echo "exiting..."
+	sleep 0.6
+	exit
+else	
+	sudo dnf install @virtualization
+fi
