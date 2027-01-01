@@ -1,21 +1,24 @@
+#  _____    _
+# |__  /___| |__
+#   / // __| '_ \
+#  / /_\__ \ | | |
+# /____|___/_| |_|
+# 	Configuration
+HISTFILE=~/.zsh_history
+HISTSIZE=1000
+SAVEHIST=1000
 
-export ZSH="$HOME/.oh-my-zsh"
-export LANG=en_US.UTF-8
+### Zinit Installation ###
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+[ ! -d $ZINIT_HOME ] && mkdir -p "$(dirname $ZINIT_HOME)"
+[ ! -d $ZINIT_HOME/.git ] && git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
+source "${ZINIT_HOME}/zinit.zsh"
+autoload -Uz _zinit
+(( ${+_comps} )) && _comps[zinit]=_zinit
 
-# plugins
-plugins=(
-	git 
-	starship 
-	zsh-syntax-highlighting 
-	zsh-autocomplete
-)
+### Plugins ###
+zinit load axieax/zsh-starship 
+zinit light axieax/zsh-starship
 
-source $ZSH/oh-my-zsh.sh
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='nvim'
-else
-  export EDITOR='vim'
-fi
-
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
+zinit load zsh-users/zsh-syntax-highlighting 
+zinit light zsh-users/zsh-syntax-highlighting 
