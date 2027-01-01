@@ -121,16 +121,11 @@ Coping Files (config, sddm)..."
 sudo mkdir -p ${share}/themes ${share}/icons
 sudo cp -rf ${repo}/assets/NordicGTK ${share}/themes
 sudo cp -rf ${repo}/assets/Bibata-Modern-Ice ${share}/icons
-sudo mkdir -p /home/${user}/.config
-sudo cp -rf ${repo}/config/* /home/${user}/.config
+mkdir -p /home/${user}/.config
+cp -rf ${repo}/config/* /home/${user}/.config
 sudo mkdir -p ${sddm_theme}
 sudo cp -rf ${repo}/sddm/themes/* ${sddm_theme}
 sudo cp -rf ${repo}/sddm/sddm.conf /etc/sddm.conf
-sleep 1
-
-echo "
-Changing Permissions..."
-sudo chown -R ${user}:${user} /home/${user}/.config/*
 sleep 1
 
 echo "
